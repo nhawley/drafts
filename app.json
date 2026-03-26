@@ -1,22 +1,29 @@
 {
   "expo": {
-    "name": "draft",
+    "name": "Draft",
     "slug": "draft",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#000000"
     },
+    "scheme": "draft",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": false,
+      "bundleIdentifier": "com.draft.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Draft uses your camera to read ambient color from your environment.",
+        "NSMicrophoneUsageDescription": "Draft uses your microphone to transcribe your spoken thoughts."
+      }
     },
     "android": {
+      "package": "com.draft.app",
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#000000",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -25,6 +32,23 @@
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-asset",
+      "expo-font",
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "Draft uses your camera to read ambient color from your environment.",
+          "enableMicrophonePermission": true,
+          "microphonePermissionText": "Draft uses your microphone to transcribe your spoken thoughts."
+        }
+      ],
+      "react-native-audio-api"
+    ],
+    "experiments": {
+      "typedRoutes": true
     }
   }
 }
